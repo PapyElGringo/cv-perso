@@ -57,10 +57,10 @@ const slides = await Promise.all(
     margin: 16px 0;
     border-radius: 4px;
     overflow: hidden;
-    background: #111;
   }
   .gallery-track {
     display: flex;
+    align-items: center;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -75,20 +75,28 @@ const slides = await Promise.all(
     padding: 0;
     background: none;
     cursor: zoom-in;
-    aspect-ratio: 16 / 9;
     position: relative;
   }
   .slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
     display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 480px;
+    margin: 0 auto;
+    border-radius: 4px;
   }
   .yt {
     cursor: pointer;
+    aspect-ratio: 16 / 9;
+    background: #000;
   }
   .yt img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
     object-fit: cover;
+    border-radius: 0;
   }
   .yt-play {
     position: absolute;
