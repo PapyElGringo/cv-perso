@@ -1,0 +1,92 @@
+:root {
+  --background: #090b19;
+  --surface: #fff;
+  --primary: #3f51b5; /* Material indigo 500 */
+  --primary-50: #e8eaf6;
+  --text: rgba(0, 0, 0, 0.87);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font: 400 14px/20px Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+img {
+  max-width: 100%;
+}
+
+.layout {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 959px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  body {
+    padding: 8px;
+  }
+}
+
+/* Dialogs */
+dialog {
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+dialog .fab {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2), 0 6px 10px 0 rgba(0, 0, 0, 0.14);
+}
+.lightbox img {
+  display: block;
+  max-width: 92vw;
+  max-height: 90vh;
+  border-radius: 4px;
+}
+.frame-dialog iframe {
+  display: block;
+  width: min(1200px, 94vw);
+  height: 90vh;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+}

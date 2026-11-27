@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+import profilePicture from "../assets/profile.png";
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+---
+
+<aside class="sidebar">
+  <section class="card">
+    <Image class="photo" src={profilePicture} alt={`${profile.name} on stage`} width={300} height={300} loading="eager" />
+    <div class="intro">
+      <h1>{profile.name}</h1>
+      <p><strong>{profile.headline}</strong></p>
+    </div>
+    <nav class="list" aria-label="Contact">
+      <a href={`mailto:${profile.email}`} class="primary">
+        <Icon name="email" />
+        <span>{profile.email}</span>
+      </a>
+      {
+        profile.socials.map((s) => (
+          <a href={s.url} target="_blank" rel="noopener">
+            <Icon name={s.icon} />
+            <span>{s.name}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+
+  <section class="card">
+    <nav class="list" aria-labelledby="hire-me">
+      <h2 id="hire-me" class="subheader">Hire me on</h2>
+      {
+        profile.hireMe.map((h) => (
+          <a href={h.url} target="_blank" rel="noopener">
+            <Image src={h.logo} alt="" width={24} height={24} loading="eager" />
+            <span>{h.name}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+
+  <section class="card">
+    <div class="list">
+      <h2 class="subheader">Skills</h2>
+      <ul>
+        {
+          profile.skills.map((s) => (
+            <li>
+              <Image src={s.icon} alt="" width={24} height={24} loading="eager" />
+              <span>{s.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</aside>
+
+<style>
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow:
+      0 2px 1px -1px rgba(0, 0, 0, 0.2),
+      0 1px 1px 0 rgba(0, 0, 0, 0.14),
+      0 1px 3px 0 rgba(0, 0, 0, 0.12);
+  }
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .intro {
+    padding: 16px 16px 0;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+  .intro p {
+    margin: 0 0 8px;
+  }
+  .list {
+    padding: 8px 0;
+  }
+  .list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list a,
+  .list li {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 48px;
+    padding: 0 16px 0 24px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .list a:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+  .list a.primary {
+    color: var(--primary);
+  }
+  .list :global(.icon) {
+    flex: none;
+  }
+  .list img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .subheader {
+    margin: 0;
+    padding: 0 16px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.54);
+  }
+</style>

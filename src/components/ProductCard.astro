@@ -1,0 +1,92 @@
+---
+import type { Product } from "../data/experiences";
+import { md } from "../lib/markdown";
+import Gallery from "./Gallery.astro";
+import TechChips from "./TechChips.astro";
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+---
+
+<article class="product">
+  <h3>{product.title}</h3>
+  {product.description && <div class="description" set:html={md(product.description)} />}
+  {product.showcases.length > 0 && <Gallery items={product.showcases} />}
+  {product.technologies.length > 0 && <TechChips technologies={product.technologies} />}
+  {
+    product.links.length > 0 && (
+      <div class="actions">
+        {product.links.map((link) =>
+          link.url ? (
+            <a class="btn" href={link.url} target="_blank" rel="noopener">
+              {link.name}
+            </a>
+          ) : (
+            <button class="btn" type="button" data-open-frame={link.dialog}>
+              {link.name}
+            </button>
+          ),
+        )}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .product {
+    background: var(--primary-50);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+  .description :global(p) {
+    margin: 0 0 12px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--primary);
+    color: #fff;
+    font: 500 14px/1 inherit;
+    font-family: inherit;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow:
+      0 3px 1px -2px rgba(0, 0, 0, 0.2),
+      0 2px 2px 0 rgba(0, 0, 0, 0.14),
+      0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    transition: box-shadow 0.2s;
+  }
+  .btn:hover {
+    box-shadow:
+      0 2px 4px -1px rgba(0, 0, 0, 0.2),
+      0 4px 5px 0 rgba(0, 0, 0, 0.14),
+      0 1px 10px 0 rgba(0, 0, 0, 0.12);
+  }
+  @media (max-width: 599px) {
+    .actions {
+      flex-direction: column;
+    }
+    .btn {
+      justify-content: center;
+    }
+  }
+</style>

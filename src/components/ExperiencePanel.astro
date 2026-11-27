@@ -1,0 +1,140 @@
+---
+import { Image } from "astro:assets";
+import type { Experience } from "../data/experiences";
+import { md } from "../lib/markdown";
+import Icon from "./Icon.astro";
+import ProductCard from "./ProductCard.astro";
+
+interface Props {
+  experience: Experience;
+  open?: boolean;
+}
+const { experience: xp, open = false } = Astro.props;
+---
+
+<details class="panel" open={open}>
+  <summary>
+    <span class="logo">
+      {xp.logo && <Image src={xp.logo} alt="" width={48} height={48} loading="eager" />}
+      {xp.icon && <Icon name={xp.icon} />}
+    </span>
+    <span class="heading">
+      <span class="title">{xp.title}</span>
+      <span class="dates">{xp.startDate} - {xp.endDate}</span>
+    </span>
+    <Icon name="expand" class="chevron" />
+  </summary>
+  <div class="body">
+    {xp.description && <div class="description" set:html={md(xp.description)} />}
+    {
+      xp.categories?.map((c) => (
+        <>
+          <span class="category">{c.title}</span>
+          <ul>
+            {c.bulletPoints.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+    {xp.products.map((p) => <ProductCard product={p} />)}
+  </div>
+</details>
+
+<style>
+  .panel {
+    background: var(--surface);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    transition: margin 0.2s;
+  }
+  .panel:first-child {
+    border-radius: 4px 4px 0 0;
+  }
+  .panel:last-child {
+    border-radius: 0 0 4px 4px;
+    border-bottom: 0;
+  }
+  .panel[open] {
+    margin: 16px 0;
+    border-radius: 4px;
+    box-shadow:
+      0 3px 1px -2px rgba(0, 0, 0, 0.2),
+      0 2px 2px 0 rgba(0, 0, 0, 0.14),
+      0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  }
+  .panel[open]:first-child {
+    margin-top: 0;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 64px;
+    padding: 8px 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+  .logo {
+    flex: 0 0 24px;
+    display: grid;
+    place-items: center;
+    color: rgba(0, 0, 0, 0.54);
+  }
+  .logo img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .heading {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .title {
+    font-weight: 500;
+  }
+  .dates {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.54);
+  }
+  summary :global(.chevron) {
+    color: rgba(0, 0, 0, 0.54);
+    transition: rotate 0.2s;
+  }
+  .panel[open] summary :global(.chevron) {
+    rotate: 180deg;
+  }
+  .body {
+    padding: 0 24px 8px;
+  }
+  .description {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .description :global(p) {
+    margin: 0 0 16px;
+  }
+  .category {
+    font-weight: 500;
+  }
+  @media (max-width: 599px) {
+    summary {
+      gap: 16px;
+      padding: 8px 16px;
+    }
+    .body {
+      padding: 0 12px 4px;
+    }
+  }
+</style>

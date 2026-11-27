@@ -1,0 +1,73 @@
+---
+import "@fontsource/roboto/300.css";
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import "../styles/global.css";
+import ExperiencePanel from "../components/ExperiencePanel.astro";
+import Icon from "../components/Icon.astro";
+import Sidebar from "../components/Sidebar.astro";
+import { experiences } from "../data/experiences";
+import { profile } from "../data/profile";
+
+const title = `${profile.name} - Freelance`;
+const description = `${profile.name} — ${profile.headline}. Founder of Tribu and Material Shell.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#090b19" />
+  </head>
+  <body>
+    <main class="layout">
+      <Sidebar />
+      <div class="experiences">
+        {experiences.map((xp, i) => <ExperiencePanel experience={xp} open={i === 0} />)}
+      </div>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+      <form method="dialog">
+        <button class="fab" aria-label="Close"><Icon name="close" /></button>
+      </form>
+      <img alt="" />
+    </dialog>
+
+    <dialog id="frame-dialog" class="frame-dialog" aria-label="Netting game">
+      <form method="dialog">
+        <button class="fab" aria-label="Close"><Icon name="close" /></button>
+      </form>
+      <iframe title="Netting"></iframe>
+    </dialog>
+
+    <script>
+      const frameDialog = document.querySelector<HTMLDialogElement>("#frame-dialog")!;
+      const frame = frameDialog.querySelector("iframe")!;
+      document.querySelectorAll<HTMLButtonElement>("[data-open-frame]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          frame.src = btn.dataset.openFrame!;
+          frameDialog.showModal();
+        });
+      });
+      // Stop the game when the dialog closes.
+      frameDialog.addEventListener("close", () => frame.removeAttribute("src"));
+
+      // Click on the backdrop closes the lightbox.
+      const lightbox = document.querySelector<HTMLDialogElement>("#lightbox")!;
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+    </script>
+  </body>
+</html>

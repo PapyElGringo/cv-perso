@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import type { Technology } from "../data/technologies";
+
+interface Props {
+  technologies: Technology[];
+}
+const { technologies } = Astro.props;
+---
+
+<div class="tech">
+  <span class="label">Technologies used</span>
+  <ul class="chips">
+    {
+      technologies.map((t) => (
+        <li class="chip">
+          <Image src={t.icon} alt="" width={24} height={24} loading="eager" />
+          {t.name}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .label {
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px 0 4px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+  }
+  .chip img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,180 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { Showcase } from "../data/experiences";
+import Icon from "./Icon.astro";
+
+interface Props {
+  items: Showcase[];
+}
+const { items } = Astro.props;
+
+// Large version used by the lightbox.
+const slides = await Promise.all(
+  items.map(async (item) =>
+    item.type === "image"
+      ? { ...item, full: (await getImage({ src: item.src, width: 1600, format: "webp" })).src }
+      : item,
+  ),
+);
+---
+
+<div class="gallery" data-gallery>
+  <div class="gallery-track" data-track>
+    {
+      slides.map((item) =>
+        item.type === "image" ? (
+          <button class="slide" type="button" data-lightbox={item.full} aria-label={`Enlarge: ${item.alt}`}>
+            <Image src={item.src} alt={item.alt} width={900} format="webp" loading="lazy" />
+          </button>
+        ) : (
+          <button class="slide yt" type="button" data-youtube={item.id} aria-label={`Play video: ${item.title}`}>
+            <img src={`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`} alt={item.title} loading="lazy" />
+            <span class="yt-play">
+              <Icon name="play" size={40} />
+            </span>
+          </button>
+        ),
+      )
+    }
+  </div>
+  {
+    slides.length > 1 && (
+      <>
+        <button class="nav prev" type="button" data-prev aria-label="Previous">
+          <Icon name="prev" />
+        </button>
+        <button class="nav next" type="button" data-next aria-label="Next">
+          <Icon name="next" />
+        </button>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .gallery {
+    position: relative;
+    margin: 16px 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #111;
+  }
+  .gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .gallery-track::-webkit-scrollbar {
+    display: none;
+  }
+  .slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: zoom-in;
+    aspect-ratio: 16 / 9;
+    position: relative;
+  }
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .yt {
+    cursor: pointer;
+  }
+  .yt img {
+    object-fit: cover;
+  }
+  .yt-play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6);
+    transition: background 0.2s;
+  }
+  .yt:hover .yt-play {
+    background: #f00;
+  }
+  .slide :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .nav {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    border: 0;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+  }
+  .nav:hover {
+    background: rgba(0, 0, 0, 0.75);
+  }
+  .prev {
+    left: 8px;
+  }
+  .next {
+    right: 8px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>("[data-track]")!;
+    const step = (dir: number) => {
+      const max = track.scrollWidth - track.clientWidth;
+      let left = track.scrollLeft + dir * track.clientWidth;
+      if (left > max + 1) left = 0;
+      if (left < -1) left = max;
+      track.scrollTo({ left, behavior: "smooth" });
+    };
+    gallery.querySelector("[data-prev]")?.addEventListener("click", () => step(-1));
+    gallery.querySelector("[data-next]")?.addEventListener("click", () => step(1));
+
+    gallery.querySelectorAll<HTMLButtonElement>("[data-youtube]").forEach((btn) => {
+      btn.addEventListener(
+        "click",
+        () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.youtube}?autoplay=1`;
+          iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          iframe.allowFullscreen = true;
+          iframe.title = btn.getAttribute("aria-label") ?? "YouTube video";
+          btn.replaceChildren(iframe);
+          btn.style.cursor = "default";
+        },
+        { once: true },
+      );
+    });
+  });
+
+  const lightbox = document.querySelector<HTMLDialogElement>("#lightbox");
+  document.querySelectorAll<HTMLButtonElement>("[data-lightbox]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!lightbox) return;
+      const img = lightbox.querySelector("img")!;
+      img.src = btn.dataset.lightbox!;
+      img.alt = btn.querySelector("img")?.alt ?? "";
+      lightbox.showModal();
+    });
+  });
+</script>
