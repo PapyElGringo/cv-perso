@@ -8,7 +8,6 @@ import bemyeyeLogo from "../assets/logos/bme_logo_new.png";
 import localeyesLogo from "../assets/logos/localeyes_logo.png";
 import cnrsLogo from "../assets/logos/cnrs.svg";
 import freeExplorersLogo from "../assets/logos/free-explorers.svg";
-import nwLogo from "../assets/logos/nw.png";
 
 import tribuShowcase from "../assets/showcase/tribu.png";
 import msWebsite from "../assets/showcase/material-shell-website.png";
@@ -85,7 +84,6 @@ export const experiences: Experience[] = [
       "Two client products, both Flutter, at the two ends of the same job: an **embedded Linux** interface, and a **mobile app** designed and delivered end to end.",
     products: [
       {
-        logo: nwLogo,
         title: "NW / IECharge — charging terminal interface",
         description:
           "Operator-facing interface of electric vehicle charging terminals, for NW (IECharge, FrenchTech Next40). Flutter running on Linux inside the terminal, wired to the station back end through **IPC and gRPC** services.",
