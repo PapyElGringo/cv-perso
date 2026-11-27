@@ -14,8 +14,10 @@ import pwa from "../assets/tech/pwalogo.svg";
 import flutter from "../assets/tech/flutter.svg";
 import rust from "../assets/tech/rust.svg";
 import dart from "../assets/tech/dart.svg";
-import linux from "../assets/tech/linux.svg";
-import wayland from "../assets/tech/wayland.svg";
+import linux from "../assets/tech/linux.png";
+import wayland from "../assets/tech/wayland.png";
+import firebase from "../assets/tech/firebase.svg";
+import lua from "../assets/tech/lua.svg";
 
 export interface Technology {
   name: string;
@@ -42,8 +44,8 @@ export const tech = {
   linux: { name: "Linux", icon: linux },
   wayland: { name: "Wayland", icon: wayland },
   dbus: { name: "D-Bus" },
-  lua: { name: "Lua" },
+  lua: { name: "Lua", icon: lua },
   awesomewm: { name: "AwesomeWM" },
   grpc: { name: "IPC / gRPC" },
-  firebase: { name: "Firebase" },
+  firebase: { name: "Firebase", icon: firebase },
 } satisfies Record<string, Technology>;
