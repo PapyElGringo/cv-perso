@@ -14,7 +14,7 @@ const { technologies } = Astro.props;
     {
       technologies.map((t) => (
         <li class="chip">
-          <Image src={t.icon} alt="" width={24} height={24} loading="eager" />
+          {t.icon && <Image src={t.icon} alt="" width={24} height={24} loading="eager" />}
           {t.name}
         </li>
       ))
@@ -44,6 +44,9 @@ const { technologies } = Astro.props;
     border-radius: 16px;
     background: rgba(0, 0, 0, 0.1);
     font-size: 14px;
+  }
+  .chip:not(:has(img)) {
+    padding-left: 12px;
   }
   .chip img {
     width: 24px;

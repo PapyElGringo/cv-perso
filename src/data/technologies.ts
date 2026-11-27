@@ -12,10 +12,15 @@ import vuejs from "../assets/tech/vuejs.svg";
 import vuetify from "../assets/tech/vuetify.svg";
 import pwa from "../assets/tech/pwalogo.svg";
 import flutter from "../assets/tech/flutter.svg";
+import rust from "../assets/tech/rust.svg";
+import dart from "../assets/tech/dart.svg";
+import linux from "../assets/tech/linux.svg";
+import wayland from "../assets/tech/wayland.svg";
 
 export interface Technology {
   name: string;
-  icon: ImageMetadata;
+  /** Optional: chips without a logo are rendered as text only. */
+  icon?: ImageMetadata;
 }
 
 export const tech = {
@@ -32,4 +37,13 @@ export const tech = {
   vuetify: { name: "Vuetify", icon: vuetify },
   pwa: { name: "Progressive Web App", icon: pwa },
   flutter: { name: "Flutter", icon: flutter },
+  rust: { name: "Rust", icon: rust },
+  dart: { name: "Dart", icon: dart },
+  linux: { name: "Linux", icon: linux },
+  wayland: { name: "Wayland", icon: wayland },
+  dbus: { name: "D-Bus" },
+  lua: { name: "Lua" },
+  awesomewm: { name: "AwesomeWM" },
+  grpc: { name: "IPC / gRPC" },
+  firebase: { name: "Firebase" },
 } satisfies Record<string, Technology>;

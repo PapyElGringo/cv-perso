@@ -6,7 +6,7 @@
   "description": "Adrien Peslerbe personal website - https://adrien.pesler.be",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/build-cv-pdf.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "playwright": "1.65.1",
     "typescript": "5.9.3"
   },
   "engines": {

@@ -1,0 +1,235 @@
+---
+// One-page A4 CV. Served at /cv/en/ and /cv/fr/, and printed to
+// /cv/adrien-peslerbe-cv-{lang}.pdf by scripts/build-cv-pdf.mjs after the build.
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import "@fontsource/roboto/400-italic.css";
+import { cv, type Lang } from "../../data/cv";
+
+export function getStaticPaths() {
+  return (Object.keys(cv) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const c = cv[Astro.params.lang as Lang];
+---
+
+<!doctype html>
+<html lang={c.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content={c.name} />
+    <title>{c.documentTitle}</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>{c.name}</h1>
+        <p class="headline">{c.headline}</p>
+        <p class="contact">
+          {c.contact.join(" · ")}
+          {" · "}
+          {
+            c.links.map((l, i) => (
+              <>
+                {i > 0 && " · "}
+                <a href={l.url}>{l.label}</a>
+              </>
+            ))
+          }
+        </p>
+      </header>
+
+      <p class="summary">{c.summary}</p>
+
+      <section>
+        <h2>{c.labels.experience}</h2>
+        {
+          c.experience.map((e) => (
+            <article class="entry">
+              <div class="entry-head">
+                <h3>{e.title}</h3>
+                <span class="dates">{e.dates}</span>
+              </div>
+              {e.subtitle && <p class="subtitle">{e.subtitle}</p>}
+              <ul>
+                {e.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              {e.tags && <p class="tags">{e.tags}</p>}
+            </article>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>{c.labels.skills}</h2>
+        <dl class="skills">
+          {
+            c.skills.map(([k, v]) => (
+              <>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section>
+        <h2>{c.labels.education}</h2>
+        <p class="education">{c.education}</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  :root {
+    --ink: #1c1d24;
+    --muted: #5c5f6e;
+    --accent: #3f51b5;
+    color-scheme: light;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    background: #e6e7ec;
+  }
+  body {
+    margin: 0;
+    font: 400 var(--fs, 8.5pt)/1.32 Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 9mm 13mm 7mm;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  }
+  @media print {
+    html {
+      background: #fff;
+    }
+    .page {
+      margin: 0;
+      min-height: 0;
+      box-shadow: none;
+    }
+  }
+  @media screen and (max-width: 220mm) {
+    .page {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 16px;
+    }
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2.5mm;
+    margin-bottom: 3mm;
+  }
+  h1 {
+    font-size: 20pt;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .headline {
+    font-size: 10.5pt;
+    color: var(--accent);
+    margin: 1mm 0 1.5mm;
+  }
+  .contact {
+    margin: 0;
+    color: var(--muted);
+  }
+  .contact a {
+    color: var(--ink);
+  }
+  .summary {
+    margin: 0 0 1mm;
+  }
+  h2 {
+    font-size: 9pt;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2.6mm 0 1.2mm;
+    padding-bottom: 0.6mm;
+    border-bottom: 0.5pt solid #c5cae9;
+  }
+  .entry {
+    margin-bottom: 1.6mm;
+    break-inside: avoid;
+  }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+  }
+  h3 {
+    font-size: 9.2pt;
+    font-weight: 500;
+    margin: 0;
+  }
+  .dates {
+    flex: none;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .subtitle {
+    margin: 0;
+    font-style: italic;
+    color: var(--muted);
+  }
+  ul {
+    margin: 0.5mm 0 0;
+    padding-left: 4mm;
+  }
+  li {
+    margin: 0;
+  }
+  li::marker {
+    color: var(--accent);
+  }
+  .tags {
+    margin: 0.4mm 0 0;
+    font-size: 8pt;
+    color: var(--accent);
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: 22mm 1fr;
+    gap: 0.6mm 3mm;
+    margin: 0;
+  }
+  dt {
+    font-weight: 500;
+  }
+  dd {
+    margin: 0;
+  }
+  .education {
+    margin: 0;
+  }
+</style>

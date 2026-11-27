@@ -41,7 +41,7 @@ export interface Product {
 export interface Experience {
   /** Either a logo image or a built-in icon name. */
   logo?: ImageMetadata;
-  icon?: "videogame" | "school";
+  icon?: "videogame" | "school" | "layers" | "briefcase";
   title: string;
   startDate: string;
   endDate: string;
@@ -52,17 +52,73 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    icon: "layers",
+    title: "Creator of Veshell — Free Explorers",
+    startDate: "July 2023",
+    endDate: "Today",
+    description:
+      "Veshell is a **not-desktop** environment for Linux: a Wayland compositor written in Rust, embedding a Flutter engine that draws the application surfaces and handles user input. **717 stars** on GitHub, announced at the Ubuntu Summit 2023.\n\nNo desktop metaphor and no floating windows: each application has a place in a 2D spatial universe, positioned relative to the others, that you navigate with directional moves. Closing an app leaves a **placeholder** in its spot, and reopening it puts it back exactly there — the geography belongs to the environment, not to the app.",
+    products: [
+      {
+        title: "Veshell",
+        description:
+          "I own the whole chain: the Rust compositor on top of smithay, the embedded Flutter engine and the rendering of every surface, the bindings to D-Bus, BlueZ, NetworkManager and PulseAudio, the packaging (Arch, Nix) and the CI.\n\nI keep our forks of smithay and of the Flutter engine in sync with upstream, review contributions and write the documentation.",
+        technologies: [tech.rust, tech.flutter, tech.dart, tech.wayland, tech.dbus],
+        showcases: [],
+        links: [
+          { name: "View the source on Github", url: "https://github.com/free-explorers/veshell" },
+          { name: "veshell.com", url: "https://veshell.com" },
+        ],
+      },
+      {
+        title: "Tribu — open source rewrite",
+        description:
+          "The same product work applied to the mobile app I had built in 2021, now driven by the Free Explorers community.",
+        technologies: [tech.flutter, tech.dart],
+        showcases: [],
+        links: [{ name: "View the source on Github", url: "https://github.com/free-explorers/tribu" }],
+      },
+    ],
+  },
+  {
+    icon: "briefcase",
+    title: "Freelance — Flutter products",
+    startDate: "February 2024",
+    endDate: "March 2025",
+    description:
+      "Two client products, both Flutter, at the two ends of the same job: an **embedded Linux** interface, and a **mobile app** designed and delivered end to end.",
+    products: [
+      {
+        title: "NW / IECharge — charging terminal interface",
+        description:
+          "Operator-facing interface of electric vehicle charging terminals, for NW (IECharge, FrenchTech Next40). Flutter running on Linux inside the terminal, wired to the station back end through **IPC and gRPC** services.",
+        technologies: [tech.flutter, tech.dart, tech.linux, tech.grpc],
+        showcases: [],
+        links: [],
+      },
+      {
+        title: "Keldate — networking app",
+        description:
+          "Cross-platform Flutter application for a professional networking product, from interface design to delivery.",
+        technologies: [tech.flutter, tech.dart, tech.materialDesign],
+        showcases: [],
+        links: [],
+      },
+    ],
+  },
+  {
     logo: tribuLogo,
     title: "Founder of Tribu",
     startDate: "June 2021",
-    endDate: "Today",
+    endDate: "2022",
     description:
-      "Discover Tribu, the open-source mobile application that brings people together in private groups, allowing you to hang out with the people who matter most, whether it's your family, friends, or colleagues. Say goodbye to complicated account creation processes because Tribu makes it easy to join and connect instantly.",
+      "Tribu brings people together in **private groups** to organise their life: messaging, shared lists, expenses with automatic balancing, events and tasks. No account creation — you join with an invitation link.\n\nAll the data is **encrypted on the client**: a 32-byte key per group, generated on the device and kept in the platform secure storage (Keychain / Keystore), applied to every message and file before they travel over a WebRTC peer-to-peer network.",
     products: [
       {
         title: "Tribu Flutter App",
-        description: "Cross platform mobile application built with Flutter and Firebase",
-        technologies: [tech.flutter, tech.materialDesign],
+        description:
+          "Cross platform Flutter application with client-side encryption: messages and files are encrypted on the device and exchanged over a WebRTC peer-to-peer network.",
+        technologies: [tech.flutter, tech.dart, tech.materialDesign],
         showcases: [{ type: "image", src: tribuShowcase, alt: "Tribu app screens" }],
         links: [
           { name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.tribu.default" },
@@ -75,28 +131,27 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    logo: materialShellLogo,
-    title: "Founder of Material Shell",
-    startDate: "October 2018",
-    endDate: "Today",
+    icon: "briefcase",
+    title: "Client missions — Angular developer & UX designer",
+    startDate: "November 2020",
+    endDate: "August 2021",
     description:
-      "After working for several years building mobile applications and web applications I decided to **rethink** the interface I use the most: the **desktop interface**.\n\nI created Material Shell, a modern open source desktop interface for Linux.",
+      "Freelance missions through Malt, at the junction of design and code: **six responsive Material Design screens**, then an **Angular Universal** application, then Angular and Firebase features for a logistics product.",
     products: [
       {
-        title: "Material Shell",
+        title: "Angular Universal application",
         description:
-          "Designed to **simplify** navigation and **reduce** the need to **manipulate** windows in order to **improve productivity**. It's meant to be 100% **predictable** and bring the benefits of tools coveted by professionals to everyone.",
-        technologies: [tech.typescript, tech.materialDesign, tech.gnome],
-        showcases: [{ type: "youtube", id: "Wc5mbuKrGDE", title: "Material Shell showcase" }],
-        links: [{ name: "View the source on Github", url: "https://github.com/material-shell/material-shell" }],
+          "Design of six responsive Material Design screens, then implementation of a server-rendered Angular Universal application (TypeScript, SASS, HTML5).",
+        technologies: [tech.angular, tech.typescript, tech.materialDesign],
+        showcases: [],
+        links: [],
       },
       {
-        title: "Material Shell Website",
-        description:
-          "Project website designed to look like Material Shell and allow watching the showcase video while reading the documentation and installation instructions.",
-        technologies: [tech.vuejs, tech.vuetify, tech.typescript],
-        showcases: [{ type: "image", src: msWebsite, alt: "material-shell.com website" }],
-        links: [{ name: "Access the website", url: "https://material-shell.com/" }],
+        title: "Logistics product",
+        description: "Angular and Firebase features, plus UX design, for a logistics startup.",
+        technologies: [tech.angular, tech.typescript, tech.firebase],
+        showcases: [],
+        links: [],
       },
     ],
   },
@@ -118,6 +173,40 @@ export const experiences: Experience[] = [
           { type: "image", src: tastrHome, alt: "tastr home screen" },
         ],
         links: [{ name: "Try tastr on Mobile", url: "https://m.tastr.us" }],
+      },
+    ],
+  },
+  {
+    logo: materialShellLogo,
+    title: "Founder of Material Shell",
+    startDate: "October 2018",
+    endDate: "2022",
+    description:
+      "After working for several years building mobile applications and web applications I decided to **rethink** the interface I use the most: the **desktop interface**.\n\nMaterial Shell gathered **7,241 stars and 180 forks**: a modern open source desktop interface for Linux, whose development now lives on in Veshell.",
+    products: [
+      {
+        title: "Material Shell",
+        description:
+          "Designed to **simplify** navigation and **reduce** the need to **manipulate** windows in order to **improve productivity**. It's meant to be 100% **predictable** and bring the benefits of tools coveted by professionals to everyone.",
+        technologies: [tech.typescript, tech.materialDesign, tech.gnome],
+        showcases: [{ type: "youtube", id: "Wc5mbuKrGDE", title: "Material Shell showcase" }],
+        links: [{ name: "View the source on Github", url: "https://github.com/material-shell/material-shell" }],
+      },
+      {
+        title: "material-awesome",
+        description:
+          "The first iteration, before Material Shell: a Material and mouse-driven configuration for AwesomeWM 4.3, **679 stars**.",
+        technologies: [tech.lua, tech.awesomewm],
+        showcases: [],
+        links: [{ name: "View the source on Github", url: "https://github.com/material-shell/material-awesome" }],
+      },
+      {
+        title: "Material Shell Website",
+        description:
+          "Project website designed to look like Material Shell and allow watching the showcase video while reading the documentation and installation instructions.",
+        technologies: [tech.vuejs, tech.vuetify, tech.typescript],
+        showcases: [{ type: "image", src: msWebsite, alt: "material-shell.com website" }],
+        links: [{ name: "Access the website", url: "https://material-shell.com/" }],
       },
     ],
   },

@@ -43,13 +43,27 @@ import Icon from "./Icon.astro";
   </section>
 
   <section class="card">
+    <nav class="list" aria-labelledby="cv">
+      <h2 id="cv" class="subheader">CV</h2>
+      {
+        profile.cv.map((c) => (
+          <a href={c.url} download>
+            <Icon name="download" />
+            <span>Download · {c.name}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+
+  <section class="card">
     <div class="list">
       <h2 class="subheader">Skills</h2>
       <ul>
         {
           profile.skills.map((s) => (
-            <li>
-              <Image src={s.icon} alt="" width={24} height={24} loading="eager" />
+            <li class:list={{ "no-icon": !s.icon }}>
+              {s.icon && <Image src={s.icon} alt="" width={24} height={24} loading="eager" />}
               <span>{s.name}</span>
             </li>
           ))
@@ -116,6 +130,10 @@ import Icon from "./Icon.astro";
   }
   .list :global(.icon) {
     flex: none;
+  }
+  /* Text-only rows (no logo) keep the label aligned with the rows above. */
+  .list li.no-icon {
+    padding-left: 72px;
   }
   .list img {
     width: 24px;

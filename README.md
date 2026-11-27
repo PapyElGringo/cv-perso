@@ -24,6 +24,14 @@ All content lives in `src/data/`:
 Images go in `src/assets/` and are imported from the data files; Astro resizes them and converts them to WebP at build time.
 Descriptions support `**bold**` and blank-line paragraphs.
 
+## CV (PDF)
+
+The downloadable CVs are generated, not committed. Their content is in `src/data/cv.ts`, the layout in
+`src/pages/cv/[lang].astro` (viewable at `/cv/en/` and `/cv/fr/` with `npm run dev`).
+`npm run build` then prints them to `dist/cv/adrien-peslerbe-cv-{en,fr}.pdf` with headless Chromium
+(`scripts/build-cv-pdf.mjs`), shrinking the text slightly if needed so each fits on one A4 page.
+First time only: `npx playwright install chromium`.
+
 `public/netting/` contains the CNRS "Netting" serious game (2014), opened in a dialog from the page.
 
 ## Deploy
