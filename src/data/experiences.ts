@@ -120,13 +120,7 @@ export const experiences: Experience[] = [
           "Cross platform Flutter application with client-side encryption: messages and files are encrypted on the device and exchanged over a WebRTC peer-to-peer network.",
         technologies: [tech.flutter, tech.dart, tech.materialDesign],
         showcases: [{ type: "image", src: tribuShowcase, alt: "Tribu app screens" }],
-        links: [
-          { name: "Google Play", url: "https://play.google.com/store/apps/details?id=com.tribu.default" },
-          {
-            name: "App Store",
-            url: "https://apps.apple.com/us/app/tribu-lets-live-together/id1620848629?platform=iphone",
-          },
-        ],
+        links: [{ name: "View the source on Github", url: "https://github.com/free-explorers/tribu" }],
       },
     ],
   },
