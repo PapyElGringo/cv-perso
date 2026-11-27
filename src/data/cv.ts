@@ -76,7 +76,7 @@ export const cv: Record<Lang, Cv> = {
       {
         title: "Material Shell — creator and maintainer, open source",
         dates: "2018 – 2022",
-        subtitle: "7,241★ · 180 forks · 238k downloads · after material-awesome, a tiling configuration for AwesomeWM with 679★",
+        subtitle: "7,241★ · 180 forks · 240k+ downloads · after material-awesome, a tiling configuration for AwesomeWM with 679★",
         bullets: [
           "Designed and built a keyboard-driven, tile-based desktop interface for GNOME, used daily by an international community; built its website and documentation (Vue.js) and ran every release.",
         ],
@@ -172,7 +172,7 @@ export const cv: Record<Lang, Cv> = {
       {
         title: "Material Shell — créateur et mainteneur, open source",
         dates: "2018 – 2022",
-        subtitle: "7 241★ · 180 forks · 238 000 téléchargements · après material-awesome, une configuration en tuiles pour AwesomeWM à 679★",
+        subtitle: "7 241★ · 180 forks · 240k+ téléchargements · après material-awesome, une configuration en tuiles pour AwesomeWM à 679★",
         bullets: [
           "Conception et développement d’une interface de bureau en tuiles pilotée au clavier pour GNOME, utilisée quotidiennement par une communauté internationale ; site et documentation (Vue.js), et toutes les releases.",
         ],

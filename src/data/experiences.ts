@@ -171,7 +171,7 @@ export const experiences: Experience[] = [
     startDate: "October 2018",
     endDate: "2022",
     description:
-      "After working for several years building mobile applications and web applications I decided to **rethink** the interface I use the most: the **desktop interface**.\n\nMaterial Shell gathered **7,241 stars**, **180 forks** and **238,386 downloads**: a modern open source desktop interface for Linux, whose development now lives on in Veshell.",
+      "After working for several years building mobile applications and web applications I decided to **rethink** the interface I use the most: the **desktop interface**.\n\nMaterial Shell gathered **7,241 stars**, **180 forks** and **240k+ downloads**: a modern open source desktop interface for Linux, whose development now lives on in Veshell.",
     products: [
       {
         title: "Material Shell",
