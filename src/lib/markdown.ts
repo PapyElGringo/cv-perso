@@ -1,9 +1,12 @@
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const inline = (s: string) => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const inline = (s: string) =>
+  escapeHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
-/** Tiny markdown subset used by the content: paragraphs, **bold** and "- " lists. */
+/** Tiny markdown subset used by the content: paragraphs, **bold**, [links](https://…) and "- " lists. */
 export function md(text: string): string {
   return text
     .split(/\n\s*\n/)

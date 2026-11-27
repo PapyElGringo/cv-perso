@@ -29,6 +29,11 @@ img {
   max-width: 100%;
 }
 
+.description a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
 /* Only Roboto 300/400/500 are loaded: avoid synthesized faux-bold. */
 strong,
 b {
