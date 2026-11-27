@@ -18,7 +18,7 @@ const skills: Technology[] = [
 
 export const profile = {
   name: "Adrien Peslerbe",
-  headline: "Full-stack engineer — Flutter, Rust, open source",
+  headline: "Digital Craftsman · OSS Product Maker · Problem solver",
   email: "adrien@pesler.be",
   socials: [
     { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/adrien-peslerbe/" },
