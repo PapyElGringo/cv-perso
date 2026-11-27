@@ -74,15 +74,6 @@ export const experiences: Experience[] = [
           { name: "veshell.com", url: "https://veshell.com" },
         ],
       },
-      {
-        logo: tribuLogo,
-        title: "Tribu — open source rewrite",
-        description:
-          "The same product work applied to the mobile app I had built in 2021, now driven by the Free Explorers community.",
-        technologies: [tech.flutter, tech.dart],
-        showcases: [],
-        links: [{ name: "View the source on Github", url: "https://github.com/free-explorers/tribu" }],
-      },
     ],
   },
   {
