@@ -60,12 +60,12 @@ export const experiences: Experience[] = [
     startDate: "July 2023",
     endDate: "Today",
     description:
-      "Veshell is a **not-desktop** environment for Linux: a Wayland compositor written in Rust, embedding a Flutter engine that draws the application surfaces and handles user input. **717 stars** on GitHub, announced at the Ubuntu Summit 2023.\n\nNo desktop metaphor and no floating windows: each application has a place in a 2D spatial universe, positioned relative to the others, that you navigate with directional moves. Closing an app leaves a **placeholder** in its spot, and reopening it puts it back exactly there — the geography belongs to the environment, not to the app.",
+      "Veshell is a Linux environment that aims to provide a workflow that **reduces the need to manipulate windows**, feels more natural to navigate, and is **accessible to everyone**.\n\nIn order to achieve that goal, Veshell provides an environment that is **predictable** and **persists across sessions**. Every decision you make along the way is remembered, which lets you build your own layout simply by using Veshell.",
     products: [
       {
         title: "Veshell",
         description:
-          "I own the whole chain: the Rust compositor on top of smithay, the embedded Flutter engine and the rendering of every surface, the bindings to D-Bus, BlueZ, NetworkManager and PulseAudio, the packaging (Arch, Nix) and the CI.\n\nI keep our forks of smithay and of the Flutter engine in sync with upstream, review contributions and write the documentation.",
+          "- **Spatial model**: a predictable grid of rows, arranged your way.\n- **Navigation**: move by direction, with keyboard, mouse, touch or controller.\n- **Persistence**: your layout is saved as you go and comes back after a reboot.\n- **Application tiles**: each app keeps its tile, even closed, with four display modes.\n- **Monitors and screens**: split a monitor into screens; each keeps its layout, even unplugged.\n- **Interface**: panels to see where everything is, and an Overview with the Helm.\n\nA Wayland compositor written in Rust, embedding a Flutter engine that draws the application surfaces. **717 stars** on GitHub, announced at the Ubuntu Summit 2023.\n\nI own the whole chain: the Rust compositor on top of smithay, the embedded Flutter engine and the rendering of every surface, the bindings to D-Bus, BlueZ, NetworkManager and PulseAudio, the packaging (Arch, Nix) and the CI.\n\nI keep our forks of smithay and of the Flutter engine in sync with upstream, review contributions and write the documentation.",
         technologies: [tech.rust, tech.flutter, tech.dart, tech.wayland, tech.dbus],
         showcases: [],
         links: [
