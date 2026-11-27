@@ -65,7 +65,7 @@ export const experiences: Experience[] = [
       {
         title: "Veshell",
         description:
-          "Veshell is a Linux environment that aims to provide a workflow that **reduces the need to manipulate windows**, feels more natural to navigate, and is **accessible to everyone**.\n\nIn order to achieve that goal, Veshell provides an environment that is **predictable** and **persists across sessions**. Every decision you make along the way is remembered, which lets you build your own layout simply by using Veshell.\n\nI own the whole chain: the Rust compositor on top of smithay, the embedded Flutter engine and the rendering of every surface, the bindings to D-Bus, BlueZ, NetworkManager and PulseAudio, the packaging (Arch, Nix) and the CI.\n\nI keep our forks of smithay and of the Flutter engine in sync with upstream, review contributions and write the documentation.",
+          "Veshell is a Linux environment that aims to provide a workflow that **reduces the need to manipulate windows**, feels more natural to navigate, and is **accessible to everyone**.\n\nIn order to achieve that goal, Veshell provides an environment that is **predictable** and **persists across sessions**. Every decision you make along the way is remembered, which lets you build your own layout simply by using Veshell.",
         technologies: [tech.rust, tech.flutter, tech.dart, tech.wayland, tech.dbus],
         showcases: [],
         links: [
