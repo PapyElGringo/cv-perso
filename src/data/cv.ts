@@ -76,7 +76,7 @@ export const cv: Record<Lang, Cv> = {
       {
         title: "Material Shell — creator and maintainer, open source",
         dates: "2018 – 2022",
-        subtitle: "7,241★ · 180 forks · after material-awesome, a tiling configuration for AwesomeWM with 679★",
+        subtitle: "7,241★ · 180 forks · 238k downloads · after material-awesome, a tiling configuration for AwesomeWM with 679★",
         bullets: [
           "Designed and built a keyboard-driven, tile-based desktop interface for GNOME, used daily by an international community; built its website and documentation (Vue.js) and ran every release.",
         ],
@@ -123,7 +123,7 @@ export const cv: Record<Lang, Cv> = {
       ["Languages", "Dart, Rust, TypeScript / JavaScript, HTML / CSS, Shell"],
       ["Front end", "Flutter, Vue.js, Angular (2+ and AngularJS), PWA, Material Design"],
       ["Systems", "Wayland (smithay), Linux desktop and embedded, D-Bus, IPC / gRPC, packaging (PKGBUILD, Nix)"],
-      ["Product", "UX and interface design, prototyping, product framing, open source community and maintenance"],
+      ["Product", "UX and interface design (Penpot), prototyping, product framing, open source community and maintenance"],
       ["Practices", "Git, code review, CI/CD (GitHub Actions), technical documentation, AI-assisted development, remote and async work"],
       ["Values", "Open source, privacy and user control — /e/OS on a Fairphone as my daily driver"],
     ],
@@ -172,7 +172,7 @@ export const cv: Record<Lang, Cv> = {
       {
         title: "Material Shell — créateur et mainteneur, open source",
         dates: "2018 – 2022",
-        subtitle: "7 241★ · 180 forks · après material-awesome, une configuration en tuiles pour AwesomeWM à 679★",
+        subtitle: "7 241★ · 180 forks · 238 000 téléchargements · après material-awesome, une configuration en tuiles pour AwesomeWM à 679★",
         bullets: [
           "Conception et développement d’une interface de bureau en tuiles pilotée au clavier pour GNOME, utilisée quotidiennement par une communauté internationale ; site et documentation (Vue.js), et toutes les releases.",
         ],
@@ -219,7 +219,7 @@ export const cv: Record<Lang, Cv> = {
       ["Langages", "Dart, Rust, TypeScript / JavaScript, HTML / CSS, Shell"],
       ["Front-end", "Flutter, Vue.js, Angular (2+ et AngularJS), PWA, Material Design"],
       ["Systèmes", "Wayland (smithay), Linux desktop et embarqué, D-Bus, IPC / gRPC, packaging (PKGBUILD, Nix)"],
-      ["Produit", "UX et design d’interface, prototypage, cadrage produit, communauté et maintenance open source"],
+      ["Produit", "UX et design d’interface (Penpot), prototypage, cadrage produit, communauté et maintenance open source"],
       ["Pratiques", "Git, revue de code, CI/CD (GitHub Actions), documentation technique, développement assisté par IA, travail remote et asynchrone"],
       ["Valeurs", "Open source, vie privée et contrôle par l’utilisateur — /e/OS sur un Fairphone au quotidien"],
     ],
